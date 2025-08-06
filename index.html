@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduChamp | Compete. Conquer. Win.</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .hidden { display: none; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mt-2 { margin-top: 1rem; }
+        
+        /* Modern CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 25%, #6c5ce7 50%, #a29bfe 75%, #fd79a8 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+        
+        .page {
+            display: none;
+            min-height: calc(100vh - 160px);
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Landing Page */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero .entry-fee {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 25px rgba(0, 184, 148, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 184, 148, 0.4);
+            background: linear-gradient(45deg, #00cec9, #00b894);
+        }
+        
+        /* Prize Cards */
+        .prizes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .prize-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+            color: white;
+        }
+        
+        .prize-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .prize-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .prize-card .amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Countdown Timer */
+        .countdown {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .countdown h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .time-unit {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            min-width: 80px;
+        }
+        
+        .time-unit .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .time-unit .label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Registration Form */
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .form-container h2 {
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .payment-info {
+            background: rgba(0, 184, 148, 0.1);
+            border: 1px solid #00b894;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        .payment-info h3 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .payment-method {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            margin: 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #2c3e50;
+            border: 2px dashed #00b894;
+            box-shadow: 0 8px 25px rgba(0, 184, 148, 0.2);
+        }
+        
+        .payment-method h4 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-upload-btn {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+        }
+        
+        .file-upload-btn:hover {
+            background: linear-gradient(45deg, #00cec9, #00b894);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 184, 148, 0.4);
+        }
+        
+        .uploaded-file {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4CAF50;
+            border-radius: 5px;
+            color: #4CAF50;
+            font-size: 0.9rem;
+        }
+        
+        /* Test Page */
+        .test-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .question-counter {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .timer-display {
+            background: linear-gradient(45deg, #e17055, #d63031);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(225, 112, 85, 0.3);
+        }
+        
+        .question {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .question.active {
+            display: block;
+        }
+        
+        .question h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .options {
+            list-style: none;
+        }
+        
+        .options li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.8rem;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .options label:hover {
+            background: #f8f9ff;
+        }
+        
+        .options input[type="radio"] {
+            margin-right: 1rem;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            background: linear-gradient(45deg, #00cec9, #00b894);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 184, 148, 0.4);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Results Page */
+        .results-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .stage {
+            margin: 4rem 0;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            min-height: 450px;
+            padding-bottom: 100px;
+        }
+        
+        .podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 0;
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .podium-step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1rem;
+            border-radius: 16px 16px 0 0;
+            border: none;
+            width: 160px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin: 0 0.5rem;
+        }
+        
+        .podium-step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+        }
+        
+        .first-place {
+            height: 300px;
+            background: linear-gradient(180deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            order: 2;
+            z-index: 3;
+            box-shadow: 0 12px 40px rgba(255, 215, 0, 0.3);
+        }
+        
+        .second-place {
+            height: 240px;
+            background: linear-gradient(180deg, #E5E4E2 0%, #C0C0C0 50%, #A8A8A8 100%);
+            order: 1;
+            z-index: 2;
+            box-shadow: 0 10px 32px rgba(192, 192, 192, 0.3);
+        }
+        
+        .third-place {
+            height: 180px;
+            background: linear-gradient(180deg, #CD7F32 0%, #B8860B 50%, #A0522D 100%);
+            order: 3;
+            z-index: 1;
+            box-shadow: 0 8px 24px rgba(205, 127, 50, 0.3);
+        }
+        
+        .position-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #1a1a1a;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+        
+        .winner-info {
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            min-height: 120px;
+        }
+        
+        .winner-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .winner-score {
+            font-size: 0.9rem;
+            color: #2c3e50;
+            opacity: 0.8;
+            font-weight: 500;
+            margin-bottom: auto;
+        }
+        
+        .prize-amount {
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 0.5rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            align-self: center;
+            margin-top: auto;
+        }
+        
+        .step-label {
+            position: absolute;
+            bottom: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+        
+        /* Placeholder State */
+        .placeholder-text {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed #ffffff;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .coming-soon {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .trophy-animation {
+            font-size: 4rem;
+            animation: bounce 2s infinite;
+            margin: 1rem 0;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #00b894;
+            animation: confetti-fall 3s linear infinite;
+            z-index: 1000;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .timer {
+                gap: 1rem;
+            }
+            
+            .time-unit {
+                min-width: 60px;
+                padding: 0.8rem;
+            }
+            
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .winner {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .podium {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+                max-width: 100%;
+            }
+            
+            .podium-step {
+                height: auto !important;
+                min-height: 160px;
+                width: 200px;
+                order: initial !important;
+                margin: 0 !important;
+                padding: 1.5rem 1rem;
+            }
+            
+            .winner-info {
+                min-height: 100px;
+            }
+            
+            .first-place {
+                order: 1 !important;
+            }
+            
+            .second-place {
+                order: 2 !important;
+            }
+            
+            .third-place {
+                order: 3 !important;
+            }
+            
+            .position-number {
+                font-size: 2.2rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            .winner-name {
+                font-size: 1rem;
+            }
+            
+            .winner-score {
+                font-size: 0.8rem;
+            }
+            
+            .prize-amount {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.7rem;
+            }
+            
+            .stage {
+                min-height: auto;
+                padding-bottom: 60px;
+            }
+            
+            .step-label {
+                bottom: -35px;
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+        
+        /* Preparation Materials */
+        .preparation {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .preparation h3 {
+            color: #ffffff;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subjects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .subject-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .subject-card h4 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .topic-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .topic-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .topic-list li:before {
+            content: "▶";
+            color: #ffffff;
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .topic-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .difficulty-indicator {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+        
+        .easy {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .medium {
+            background: #FF9800;
+            color: white;
+        }
+        
+        .hard {
+            background: #F44336;
+            color: white;
+        }
+        
+        .study-tips {
+            background: rgba(0, 184, 148, 0.1);
+            border: 1px solid #00b894;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .study-tips h4 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .tip-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            border-left: 3px solid #ffffff;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #ffffff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Lightweight Star Animation */
+        .star {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0.3) 100%);
+            border-radius: 50%;
+            animation: star-fall 6s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+        }
+        
+        @keyframes star-fall {
+            0% {
+                transform: translateY(-100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            95% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(30px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Connecting Dots Animation */
+        .connecting-dots {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .dot {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: radial-gradient(circle, rgba(0, 184, 148, 0.8) 0%, rgba(0, 184, 148, 0.4) 100%);
+            border-radius: 50%;
+            animation: dot-float 8s ease-in-out infinite;
+            box-shadow: 0 0 8px rgba(0, 184, 148, 0.5);
+        }
+        
+        .dot:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .dot:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .dot:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .dot:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .dot:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .dot:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .dot:nth-child(7) { left: 70%; animation-delay: 6s; }
+        .dot:nth-child(8) { left: 80%; animation-delay: 7s; }
+        .dot:nth-child(9) { left: 90%; animation-delay: 8s; }
+        
+        @keyframes dot-float {
+            0%, 100% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(50vh) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        /* Floating Particles */
+        .particle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.8) 0%, rgba(108, 92, 231, 0.3) 100%);
+            border-radius: 50%;
+            animation: particle-float 12s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: 0 0 12px rgba(108, 92, 231, 0.6);
+        }
+        
+        @keyframes particle-float {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0) scale(0.3);
+                opacity: 0;
+            }
+            25% {
+                transform: translateY(75vh) translateX(30px) scale(0.8);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(50vh) translateX(-20px) scale(1);
+                opacity: 1;
+            }
+            75% {
+                transform: translateY(25vh) translateX(15px) scale(0.8);
+                opacity: 0.6;
+            }
+        }
+        
+        /* Performance Optimizations */
+        .star, .dot, .particle {
+            will-change: transform, opacity;
+            transform: translateZ(0);
+        }
+        
+        /* Respect user's motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .star, .dot, .particle {
+                animation: none !important;
+            }
+        }
+        
+        /* Optimize for mobile devices */
+        @media (max-width: 768px) {
+            .star, .dot, .particle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animation Containers -->
+    <div class="connecting-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <main class="container">
+        <!-- Landing Page -->
+        <div id="landing" class="page active">
+            <section class="hero">
+                <h1>EduChamp</h1>
+                <p class="subtitle">Compete. Conquer. Win.</p>
+                <p class="entry-fee">For students in or after Class 9 • Entry Fee: ₹200</p>
+                <button class="cta-button" onclick="showPage('register')">Register Now</button>
+                <button class="cta-button" onclick="showPage('results')" style="margin-left: 1rem; background: linear-gradient(45deg, #6c5ce7, #a29bfe);">View Results</button>
+                
+                <!-- Prize Cards -->
+                <div class="prizes">
+                    <div class="prize-card">
+                        <div class="icon">🥇</div>
+                        <div class="amount">₹5,000</div>
+                        <div>First Prize</div>
+                    </div>
+                    <div class="prize-card">
+                        <div class="icon">🥈</div>
+                        <div class="amount">₹3,000</div>
+                        <div>Second Prize</div>
+                    </div>
+                    <div class="prize-card">
+                        <div class="icon">🥉</div>
+                        <div class="amount">₹1,000</div>
+                        <div>Third Prize</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown">
+                <h3>Test Starts In:</h3>
+                <div class="timer">
+                    <div class="time-unit">
+                        <div class="number" id="days">--</div>
+                        <div class="label">Days</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="number" id="hours">--</div>
+                        <div class="label">Hours</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="number" id="minutes">--</div>
+                        <div class="label">Minutes</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="number" id="seconds">--</div>
+                        <div class="label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Info -->
+            <div class="countdown">
+                <h3>Test Details</h3>
+                <p><strong>Date:</strong> August 14, 2025</p>
+                <p><strong>Duration:</strong> 60 Minutes</p>
+                <p><strong>Questions:</strong> 30 (Science & Mathematics)</p>
+                <p><strong>Results:</strong> August 20, 2025</p>
+            </div>
+
+            <!-- Preparation Materials -->
+            <div class="preparation">
+                <h3>📚 Preparation Guide</h3>
+                <p style="text-align: center; margin-bottom: 2rem; opacity: 0.9;">
+                    Master these topics to excel in EduChamp! Focus on Class 9-10 level concepts.
+                </p>
+                
+                <div class="subjects">
+                    <!-- Science Topics -->
+                    <div class="subject-card">
+                        <h4>🧪 Science Topics</h4>
+                        <ul class="topic-list">
+                            <li>Periodic Table & Chemical Symbols <span class="difficulty-indicator easy">Easy</span></li>
+                            <li>Acids, Bases & pH Scale <span class="difficulty-indicator easy">Easy</span></li>
+                            <li>Cell Structure & Organelles <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Human Body Systems <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Solar System & Planets <span class="difficulty-indicator easy">Easy</span></li>
+                            <li>Light & Reflection <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Electricity & Current <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Chemical Bonding <span class="difficulty-indicator hard">Hard</span></li>
+                            <li>Photosynthesis & Respiration <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Atomic Structure <span class="difficulty-indicator hard">Hard</span></li>
+                            <li>Heredity & Evolution <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Force & Motion <span class="difficulty-indicator easy">Easy</span></li>
+                            <li>Natural Resources <span class="difficulty-indicator easy">Easy</span></li>
+                            <li>Carbon Compounds <span class="difficulty-indicator hard">Hard</span></li>
+                            <li>Metals & Non-metals <span class="difficulty-indicator medium">Medium</span></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Mathematics Topics -->
+                    <div class="subject-card">
+                        <h4>🔢 Mathematics Topics</h4>
+                        <ul class="topic-list">
+                            <li>Quadratic Equations <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Arithmetic Progressions <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Coordinate Geometry <span class="difficulty-indicator hard">Hard</span></li>
+                            <li>Triangles & Similarity <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Circles & Tangents <span class="difficulty-indicator hard">Hard</span></li>
+                            <li>Areas & Volumes <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Trigonometry Basics <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Statistics & Probability <span class="difficulty-indicator easy">Easy</span></li>
+                            <li>Polynomials <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Linear Equations <span class="difficulty-indicator easy">Easy</span></li>
+                            <li>Real Numbers <span class="difficulty-indicator easy">Easy</span></li>
+                            <li>Pair of Linear Equations <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Surface Areas & Volumes <span class="difficulty-indicator hard">Hard</span></li>
+                            <li>Introduction to Trigonometry <span class="difficulty-indicator medium">Medium</span></li>
+                            <li>Some Applications of Trigonometry <span class="difficulty-indicator hard">Hard</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="study-tips">
+                    <h4>💡 Study Tips for Success</h4>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <strong>📖 Daily Practice:</strong> Solve 5-10 questions daily from each subject
+                        </div>
+                        <div class="tip-item">
+                            <strong>⏰ Time Management:</strong> Practice 30 questions in 60 minutes (2 mins per question)
+                        </div>
+                        <div class="tip-item">
+                            <strong>📝 Formula Sheets:</strong> Create quick reference sheets for important formulas
+                        </div>
+                        <div class="tip-item">
+                            <strong>🎯 Focus Areas:</strong> Give extra attention to medium & hard difficulty topics
+                        </div>
+                        <div class="tip-item">
+                            <strong>📚 NCERT Books:</strong> Revise Class 10 NCERT Science & Mathematics thoroughly
+                        </div>
+                        <div class="tip-item">
+                            <strong>🔄 Mock Tests:</strong> Take online mock tests to improve speed and accuracy
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 2rem; margin-top: 2rem; text-align: center;">
+                    <h4 style="color: #ffd700; margin-bottom: 1rem;">📖 Recommended Resources</h4>
+                    <p><strong>Books:</strong> NCERT Class 9-10 Science & Mathematics</p>
+                    <p><strong>Online:</strong> Khan Academy, BYJU'S, Vedantu</p>
+                    <p><strong>Practice:</strong> Previous year board questions, Online test series</p>
+                    <p style="color: #ffffff; font-weight: bold; margin-top: 1rem; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">
+                        💪 Remember: Consistent practice is the key to success!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="register" class="page">
+            <div class="form-container">
+                <h2>Register for EduChamp</h2>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="classYear">Class Pass Year *</label>
+                        <select id="classYear" name="classYear" required>
+                            <option value="">Select your class pass year</option>
+                            <option value="2024">2024 (Class 9)</option>
+                            <option value="2023">2023 (Class 10)</option>
+                            <option value="2022">2022 (Class 11)</option>
+                            <option value="2021">2021 (Class 12)</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="other">Other (Earlier)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="payment-info">
+                        <h3>💳 Payment Instructions</h3>
+                        <p style="margin-bottom: 1.5rem; text-align: center; font-weight: bold;">Choose your preferred payment method and upload payment proof</p>
+                        
+                        <div class="payment-methods">
+                            <!-- UPI Payment -->
+                            <div class="payment-method" style="max-width: 400px; margin: 0 auto;">
+                                <h4>📱 UPI Payment</h4>
+                                <div class="qr-placeholder">
+                                    📱<br>
+                                    <small style="font-size: 0.4em;">QR Code<br>Place Here</small>
+                                </div>
+                                <p><strong>UPI ID:</strong> educhamp@paytm</p>
+                                <p><strong>Amount:</strong> ₹200</p>
+                                <p style="font-size: 0.9rem; opacity: 0.8;">Scan QR or use UPI ID to pay</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 1.5rem; margin-top: 1.5rem; text-align: center;">
+                            <p style="color: #ffffff; font-weight: bold; margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">📸 Upload Payment Screenshot</p>
+                            <div class="file-upload">
+                                <input type="file" id="paymentProof" name="paymentProof" accept="image/*" required>
+                                <button type="button" class="file-upload-btn">Choose Screenshot</button>
+                            </div>
+                            <div id="uploadedFileName" class="uploaded-file" style="display: none;"></div>
+                            <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 1rem;">
+                                📝 Upload screenshot of successful payment (JPG, PNG, PDF accepted)
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transactionId">Payment Transaction ID *</label>
+                        <input type="text" id="transactionId" name="transactionId" required placeholder="Enter UPI/Bank transaction ID">
+                    </div>
+                    
+                    <button type="submit" class="cta-button" style="width: 100%; margin: 1rem 0;">
+                        Complete Registration
+                    </button>
+                </form>
+                
+                <div id="registrationSuccess" class="hidden" style="text-align: center; color: white;">
+                    <h3 style="color: #ffffff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);">Registration Successful! 🎉</h3>
+                    <p>Thank you for registering for EduChamp!</p>
+                    <p>Test link will be emailed to you on <strong>August 14, 2025</strong>.</p>
+                    <p>Stay tuned and prepare well!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Page -->
+        <div id="test" class="page">
+            <div class="test-container">
+                <div class="test-header">
+                    <div class="question-counter">
+                        Question <span id="currentQuestion">1</span> of <span id="totalQuestions">30</span>
+                    </div>
+                    <div class="timer-display" id="testTimer">60:00</div>
+                </div>
+                
+                <form id="testForm">
+                    <!-- Questions will be generated by JavaScript -->
+                </form>
+                
+                <div class="navigation-buttons">
+                    <button type="button" class="nav-btn" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                    <button type="button" class="nav-btn" id="nextBtn" onclick="nextQuestion()">Next</button>
+                    <button type="button" class="nav-btn" id="submitBtn" onclick="submitTest()" style="display: none;">Submit Test</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div id="results" class="page">
+            <div class="results-container">
+                <h2>🏆 EduChamp Results</h2>
+                
+                <!-- Check if results are announced -->
+                <div id="resultsContent">
+                    <!-- Placeholder State (Before August 20) -->
+                    <div id="resultsPlaceholder" class="results-placeholder">
+                        <div class="trophy-animation">🏆</div>
+                        <div class="coming-soon">Results Coming Soon!</div>
+                        <div class="placeholder-text">
+                            🎉 Winners will be announced here on August 20, 2025 🎉
+                        </div>
+                        
+                        <!-- Stage with Placeholder Podium -->
+                        <div class="stage">
+                            <div class="podium">
+                                <div class="podium-step second-place">
+                                    <div class="position-number">2</div>
+                                    <div class="winner-info">
+                                        <div class="winner-name">?????</div>
+                                        <div class="winner-score">Awaiting Results...</div>
+                                        
+                                    </div>
+                                    <div class="step-label">Second Place</div>
+                                </div>
+                                
+                                <div class="podium-step first-place">
+                                    <div class="position-number">1</div>
+                                    <div class="winner-info">
+                                        <div class="winner-name">?????</div>
+                                        <div class="winner-score">Awaiting Results...</div>
+                                        
+                                    </div>
+                                    <div class="step-label">First Place</div>
+                                </div>
+                                
+                                <div class="podium-step third-place">
+                                    <div class="position-number">3</div>
+                                    <div class="winner-info">
+                                        <div class="winner-name">?????</div>
+                                        <div class="winner-score">Awaiting Results...</div>
+                                        
+                                    </div>
+                                    <div class="step-label">Third Place</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 3rem; padding: 2rem; background: rgba(255, 255, 255, 0.1); border-radius: 15px;">
+                            <h3 style="color: #ffffff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);">📅 Important Dates</h3>
+                            <p><strong>Test Date:</strong> August 14, 2025</p>
+                            <p><strong>Result Date:</strong> August 20, 2025</p>
+                            <p style="margin-top: 1rem; color: #ffffff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">
+                                🔔 Results will be emailed to all participants
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Actual Results (After August 20) -->
+                    <div id="announcedResults" class="hidden">
+                        <p style="margin-bottom: 2rem; font-size: 1.2rem;">
+                            🎉 Congratulations to our winners! 🎉
+                        </p>
+                        
+                        <!-- Stage with Actual Winners -->
+                        <div class="stage">
+                            <div class="podium">
+                                <div class="podium-step second-place">
+                                    <div class="position-number">2</div>
+                                    <div class="winner-info">
+                                        <div class="winner-name">Priya Sharma</div>
+                                        <div class="winner-score">Score: 26/30</div>
+                                        <div class="prize-amount">₹3,000</div>
+                                    </div>
+                                    <div class="step-label">Second Place</div>
+                                </div>
+                                
+                                <div class="podium-step first-place">
+                                    <div class="position-number">1</div>
+                                    <div class="winner-info">
+                                        <div class="winner-name">Arjun Kumar</div>
+                                        <div class="winner-score">Score: 28/30</div>
+                                        <div class="prize-amount">₹5,000</div>
+                                    </div>
+                                    <div class="step-label">First Place</div>
+                                </div>
+                                
+                                <div class="podium-step third-place">
+                                    <div class="position-number">3</div>
+                                    <div class="winner-info">
+                                        <div class="winner-name">Rahul Patel</div>
+                                        <div class="winner-score">Score: 25/30</div>
+                                        <div class="prize-amount">₹1,000</div>
+                                    </div>
+                                    <div class="step-label">Third Place</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 3rem; padding: 2rem; background: rgba(255, 255, 255, 0.1); border-radius: 15px;">
+                            <h3>🙏 Thank You for Participating!</h3>
+                            <p>Results have been emailed to all participants.</p>
+                            <p>Prizes will be transferred within 7 working days.</p>
+                            <p style="color: #ffffff; font-weight: bold; margin-top: 1rem; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">
+                                Stay tuned for our next competition! 🚀
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Global Variables
+        let currentQuestionIndex = 0;
+        let testQuestions = [];
+        let userAnswers = {};
+        let testTimeRemaining = 3600; // 60 minutes in seconds
+        let testTimer;
+        
+        // Mock Test Questions (Science & Math)
+        const mockQuestions = [
+            {
+                question: "What is the chemical symbol for Gold?",
+                options: ["Go", "Au", "Gd", "Gl"],
+                correct: 1,
+                subject: "Science"
+            },
+            {
+                question: "Which planet is known as the Red Planet?",
+                options: ["Venus", "Mars", "Jupiter", "Saturn"],
+                correct: 1,
+                subject: "Science"
+            },
+            {
+                question: "What is the value of π (pi) approximately?",
+                options: ["3.14159", "2.71828", "1.41421", "1.73205"],
+                correct: 0,
+                subject: "Math"
+            },
+            {
+                question: "What is the powerhouse of the cell?",
+                options: ["Nucleus", "Ribosome", "Mitochondria", "Endoplasmic Reticulum"],
+                correct: 2,
+                subject: "Science"
+            },
+            {
+                question: "If x² = 144, what is the value of x?",
+                options: ["12", "±12", "144", "±144"],
+                correct: 1,
+                subject: "Math"
+            },
+            // Add 25 more questions to reach 30 total
+            {
+                question: "What is the atomic number of Carbon?",
+                options: ["4", "6", "8", "12"],
+                correct: 1,
+                subject: "Science"
+            },
+            {
+                question: "What is 15% of 200?",
+                options: ["25", "30", "35", "40"],
+                correct: 1,
+                subject: "Math"
+            },
+            {
+                question: "Which gas is most abundant in Earth's atmosphere?",
+                options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"],
+                correct: 2,
+                subject: "Science"
+            },
+            {
+                question: "What is the square root of 169?",
+                options: ["11", "12", "13", "14"],
+                correct: 2,
+                subject: "Math"
+            },
+            {
+                question: "What is the pH of pure water?",
+                options: ["6", "7", "8", "9"],
+                correct: 1,
+                subject: "Science"
+            },
+            {
+                question: "If a triangle has angles 90°, 45°, what is the third angle?",
+                options: ["30°", "45°", "60°", "90°"],
+                correct: 1,
+                subject: "Math"
+            },
+            {
+                question: "What is the unit of electric current?",
+                options: ["Volt", "Watt", "Ampere", "Ohm"],
+                correct: 2,
+                subject: "Science"
+            },
+            {
+                question: "What is 2³ × 3²?",
+                options: ["54", "62", "72", "81"],
+                correct: 2,
+                subject: "Math"
+            },
+            {
+                question: "Which organelle is responsible for photosynthesis?",
+                options: ["Mitochondria", "Chloroplast", "Nucleus", "Vacuole"],
+                correct: 1,
+                subject: "Science"
+            },
+            {
+                question: "What is the sum of interior angles of a pentagon?",
+                options: ["360°", "450°", "540°", "720°"],
+                correct: 2,
+                subject: "Math"
+            },
+            {
+                question: "What is the speed of light in vacuum?",
+                options: ["3×10⁶ m/s", "3×10⁷ m/s", "3×10⁸ m/s", "3×10⁹ m/s"],
+                correct: 2,
+                subject: "Science"
+            },
+            {
+                question: "If log₁₀(100) = x, what is x?",
+                options: ["1", "2", "10", "100"],
+                correct: 1,
+                subject: "Math"
+            },
+            {
+                question: "What is the molecular formula of methane?",
+                options: ["CH₂", "CH₃", "CH₄", "C₂H₄"],
+                correct: 2,
+                subject: "Science"
+            },
+            {
+                question: "What is the area of a circle with radius 5 cm?",
+                options: ["25π cm²", "10π cm²", "15π cm²", "5π cm²"],
+                correct: 0,
+                subject: "Math"
+            },
+            {
+                question: "Which vitamin is produced when skin is exposed to sunlight?",
+                options: ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"],
+                correct: 3,
+                subject: "Science"
+            },
+            {
+                question: "What is the derivative of x²?",
+                options: ["x", "2x", "x²", "2x²"],
+                correct: 1,
+                subject: "Math"
+            },
+            {
+                question: "What is the SI unit of frequency?",
+                options: ["Hertz", "Watt", "Joule", "Newton"],
+                correct: 0,
+                subject: "Science"
+            },
+            {
+                question: "What is 7! (7 factorial)?",
+                options: ["49", "343", "2520", "5040"],
+                correct: 3,
+                subject: "Math"
+            },
+            {
+                question: "Which element has the highest electronegativity?",
+                options: ["Fluorine", "Oxygen", "Nitrogen", "Chlorine"],
+                correct: 0,
+                subject: "Science"
+            },
+            {
+                question: "What is the value of sin(30°)?",
+                options: ["1/2", "√3/2", "1", "0"],
+                correct: 0,
+                subject: "Math"
+            },
+            {
+                question: "What is the hardest natural substance?",
+                options: ["Gold", "Iron", "Diamond", "Platinum"],
+                correct: 2,
+                subject: "Science"
+            },
+            {
+                question: "If the mean of 5 numbers is 20, what is their sum?",
+                options: ["80", "100", "120", "140"],
+                correct: 1,
+                subject: "Math"
+            },
+            {
+                question: "What type of bond is formed between Na and Cl in NaCl?",
+                options: ["Covalent", "Ionic", "Metallic", "Hydrogen"],
+                correct: 1,
+                subject: "Science"
+            },
+            {
+                question: "What is the coefficient of x² in (x+2)³?",
+                options: ["3", "6", "12", "8"],
+                correct: 1,
+                subject: "Math"
+            },
+            {
+                question: "Which hormone regulates blood sugar levels?",
+                options: ["Insulin", "Adrenaline", "Thyroxine", "Growth Hormone"],
+                correct: 0,
+                subject: "Science"
+            }
+        ];
+        
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'test') {
+                initializeTest();
+            }
+        }
+        
+        // Countdown Timer for Test Start
+        function startCountdown() {
+            const testDate = new Date('2025-08-14T09:00:00').getTime();
+            
+            const countdownTimer = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = testDate - now;
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+                document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+                
+                if (distance < 0) {
+                    clearInterval(countdownTimer);
+                    document.querySelector('.countdown h3').innerHTML = 'Test is Now Live!';
+                    document.querySelector('.timer').innerHTML = '<div style="color: #ffd700; font-size: 1.5rem;">Good Luck! 🍀</div>';
+                }
+            }, 1000);
+        }
+        
+        // Registration Form Handler
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Basic validation
+            if (!data.fullName || !data.email || !data.phone || !data.classYear || !data.transactionId) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            // Check if payment proof is uploaded
+            const paymentProof = document.getElementById('paymentProof').files[0];
+            if (!paymentProof) {
+                alert('Please upload payment screenshot');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Phone validation
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(data.phone.replace(/\D/g, ''))) {
+                alert('Please enter a valid 10-digit phone number');
+                return;
+            }
+            
+            // File size validation (max 5MB)
+            if (paymentProof.size > 5 * 1024 * 1024) {
+                alert('Payment screenshot size should be less than 5MB');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<div class="spinner"></div>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Hide form and show success message
+                document.getElementById('registrationForm').style.display = 'none';
+                document.getElementById('registrationSuccess').classList.remove('hidden');
+                
+                // Store registration data (in real app, this would go to Google Sheets)
+                const registrationData = {
+                    ...data,
+                    paymentProofName: paymentProof.name,
+                    paymentProofSize: paymentProof.size
+                };
+                console.log('Registration Data:', registrationData);
+                
+                // TODO: Send data to Google Sheets via Apps Script
+                // sendToGoogleSheets(registrationData, paymentProof);
+            }, 2000);
+        });
+        
+        // File upload handler
+        document.getElementById('paymentProof').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const uploadedFileName = document.getElementById('uploadedFileName');
+            
+            if (file) {
+                uploadedFileName.textContent = `✅ Uploaded: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                uploadedFileName.style.display = 'block';
+            } else {
+                uploadedFileName.style.display = 'none';
+            }
+        });
+        
+        // Test Initialization
+        function initializeTest() {
+            // Check if test is available (August 14, 2025)
+            const now = new Date();
+            const testDate = new Date('2025-08-14');
+            const testEndDate = new Date('2025-08-15');
+            
+            if (now < testDate || now > testEndDate) {
+                alert('Test is not available at this time. Please check back on August 14, 2025.');
+                showPage('landing');
+                return;
+            }
+            
+            testQuestions = [...mockQuestions];
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            testTimeRemaining = 3600; // 60 minutes
+            
+            generateTestQuestions();
+            displayQuestion();
+            startTestTimer();
+            
+            // Prevent cheating measures
+            preventCheating();
+        }
+        
+        function generateTestQuestions() {
+            const testForm = document.getElementById('testForm');
+            testForm.innerHTML = '';
+            
+            testQuestions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `question-${index}`;
+                
+                questionDiv.innerHTML = `
+                    <h3>Q${index + 1}. ${question.question}</h3>
+                    <ul class="options">
+                        ${question.options.map((option, optIndex) => `
+                            <li>
+                                <label>
+                                    <input type="radio" name="question-${index}" value="${optIndex}">
+                                    ${String.fromCharCode(65 + optIndex)}. ${option}
+                                </label>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+                
+                testForm.appendChild(questionDiv);
+                
+                // Add event listener for answer selection
+                questionDiv.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        userAnswers[index] = parseInt(this.value);
+                    });
+                });
+            });
+            
+            document.getElementById('totalQuestions').textContent = testQuestions.length;
+        }
+        
+        function displayQuestion() {
+            // Hide all questions
+            document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+            
+            // Show current question
+            document.getElementById(`question-${currentQuestionIndex}`).classList.add('active');
+            
+            // Update question counter
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').style.display = currentQuestionIndex === testQuestions.length - 1 ? 'none' : 'inline-block';
+            document.getElementById('submitBtn').style.display = currentQuestionIndex === testQuestions.length - 1 ? 'inline-block' : 'none';
+            
+            // Restore previously selected answer
+            if (userAnswers[currentQuestionIndex] !== undefined) {
+                const radio = document.querySelector(`input[name="question-${currentQuestionIndex}"][value="${userAnswers[currentQuestionIndex]}"]`);
+                if (radio) radio.checked = true;
+            }
+        }
+        
+        function nextQuestion() {
+            if (currentQuestionIndex < testQuestions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            }
+        }
+        
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+        
+        function startTestTimer() {
+            testTimer = setInterval(function() {
+                const minutes = Math.floor(testTimeRemaining / 60);
+                const seconds = testTimeRemaining % 60;
+                
+                document.getElementById('testTimer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (testTimeRemaining <= 0) {
+                    clearInterval(testTimer);
+                    submitTest();
+                }
+                
+                testTimeRemaining--;
+            }, 1000);
+        }
+        
+        function submitTest() {
+            clearInterval(testTimer);
+            
+            if (confirm('Are you sure you want to submit the test?')) {
+                // Calculate score
+                let score = 0;
+                testQuestions.forEach((question, index) => {
+                    if (userAnswers[index] === question.correct) {
+                        score++;
+                    }
+                });
+                
+                // Prepare submission data
+                const submissionData = {
+                    timestamp: new Date().toISOString(),
+                    answers: userAnswers,
+                    score: score,
+                    totalQuestions: testQuestions.length
+                };
+                
+                console.log('Test Submission:', submissionData);
+                
+                // TODO: Send to Google Sheets
+                // sendTestToGoogleSheets(submissionData);
+                
+                alert(`Test submitted successfully! You answered ${score} out of ${testQuestions.length} questions correctly. Results will be announced on August 20, 2025.`);
+                showPage('landing');
+            }
+        }
+        
+        function preventCheating() {
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+            });
+            
+            // Disable copy/paste
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && (e.keyCode === 67 || e.keyCode === 86 || e.keyCode === 65 || e.keyCode === 88)) {
+                    e.preventDefault();
+                }
+                if (e.keyCode === 123) { // F12
+                    e.preventDefault();
+                }
+            });
+            
+            // Prevent page navigation
+            window.addEventListener('beforeunload', function(e) {
+                const confirmationMessage = 'Are you sure you want to leave? Your test progress will be lost.';
+                e.returnValue = confirmationMessage;
+                return confirmationMessage;
+            });
+            
+            // Request fullscreen (optional)
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log('Fullscreen not available');
+                });
+            }
+        }
+        
+        // Google Sheets Integration Functions
+        // TODO: Replace with actual Google Apps Script Web App URL
+        const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+        
+        function sendToGoogleSheets(data, paymentProof) {
+            // Create FormData to handle file upload
+            const formData = new FormData();
+            formData.append('action', 'registration');
+            formData.append('data', JSON.stringify(data));
+            if (paymentProof) {
+                formData.append('paymentProof', paymentProof);
+            }
+            
+            fetch(GOOGLE_APPS_SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(result => {
+                console.log('Registration data sent to Google Sheets:', result);
+            })
+            .catch(error => {
+                console.error('Error sending registration data:', error);
+            });
+        }
+        
+        function sendTestToGoogleSheets(data) {
+            fetch(GOOGLE_APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    action: 'test_submission',
+                    data: data
+                })
+            })
+            .then(response => {
+                console.log('Test data sent to Google Sheets');
+            })
+            .catch(error => {
+                console.error('Error sending test data:', error);
+            });
+        }
+        
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            startCountdown();
+            checkResultsDate();
+            createAnimations();
+            
+            // Check if test should be available
+            const now = new Date();
+            const testDate = new Date('2025-08-14');
+            
+            if (now.getDate() === testDate.getDate() && 
+                now.getMonth() === testDate.getMonth() && 
+                now.getFullYear() === testDate.getFullYear()) {
+                // Show test button on test day
+                const hero = document.querySelector('.hero');
+                const testButton = document.createElement('button');
+                testButton.className = 'cta-button';
+                testButton.style.marginLeft = '1rem';
+                testButton.style.background = 'linear-gradient(45deg, #ff6b6b, #ee5a52)';
+                testButton.innerHTML = 'Take Test Now';
+                testButton.onclick = () => showPage('test');
+                hero.appendChild(testButton);
+            }
+        });
+        
+        // Create lightweight animations
+        function createAnimations() {
+            // Create stars
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createStar();
+                }, i * 1500);
+            }
+            
+            // Create particles
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    createParticle();
+                }, i * 2500);
+            }
+        }
+        
+        function createStar() {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            star.style.animationDelay = Math.random() * 1 + 's';
+            document.body.appendChild(star);
+            
+            // Remove star after animation
+            setTimeout(() => {
+                if (star.parentNode) {
+                    star.parentNode.removeChild(star);
+                }
+            }, 8000);
+        }
+        
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 4 + 10) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(particle);
+            
+            // Remove particle after animation
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 14000);
+        }
+        
+        // Check if results should be displayed
+        function checkResultsDate() {
+            const now = new Date();
+            const resultsDate = new Date('2025-08-20');
+            
+            if (now >= resultsDate) {
+                // Show actual results
+                document.getElementById('resultsPlaceholder').classList.add('hidden');
+                document.getElementById('announcedResults').classList.remove('hidden');
+                
+                // Add confetti effect
+                createConfetti();
+            }
+        }
+        
+        // Create confetti animation
+        function createConfetti() {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24'];
+            const confettiContainer = document.querySelector('.results-container');
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confettiContainer.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+    
+    <!--
+    GOOGLE SHEETS SETUP INSTRUCTIONS:
+    
+    1. CREATE GOOGLE SHEET:
+       - Create a new Google Sheet with two sheets: "Registrations" and "TestResults"
+       - Registrations columns: Timestamp, Name, Email, Phone, ClassYear, TransactionID
+       - TestResults columns: Timestamp, Email, Answers, Score, TotalQuestions
+    
+    2. GOOGLE APPS SCRIPT SETUP:
+       - Go to script.google.com
+       - Create new project
+       - Replace code.gs with the following:
+       
+    function doPost(e) {
+        try {
+            let data, paymentProof;
+            
+            // Handle file upload
+            if (e.parameters) {
+                data = JSON.parse(e.parameters.data[0]);
+                
+                // Handle payment proof file
+                if (e.parameters.paymentProof && e.parameters.paymentProof[0]) {
+                    const blob = e.parameters.paymentProof[0];
+                    const fileName = `payment_${data.email}_${new Date().getTime()}.jpg`;
+                    
+                    // Save file to Google Drive
+                    const folder = DriveApp.getFolderById('YOUR_DRIVE_FOLDER_ID'); // Create a folder for payments
+                    const file = folder.createFile(blob.setName(fileName));
+                    data.paymentProofUrl = file.getUrl();
+                }
+            } else {
+                data = JSON.parse(e.postData.contents);
+            }
+            
+            const spreadsheet = SpreadsheetApp.openById('YOUR_SPREADSHEET_ID');
+            
+            if (data.action === 'registration') {
+                const sheet = spreadsheet.getSheetByName('Registrations');
+                sheet.appendRow([
+                    new Date(),
+                    data.data.fullName,
+                    data.data.email,
+                    data.data.phone,
+                    data.data.classYear,
+                    data.data.transactionId,
+                    data.data.paymentProofUrl || 'Not uploaded'
+                ]);
+                
+                // Send confirmation email
+                sendConfirmationEmail(data.data.email, data.data.fullName);
+                
+            } else if (data.action === 'test_submission') {
+                const sheet = spreadsheet.getSheetByName('TestResults');
+                sheet.appendRow([
+                    new Date(),
+                    data.data.email || 'Anonymous',
+                    JSON.stringify(data.data.answers),
+                    data.data.score,
+                    data.data.totalQuestions
+                ]);
+            }
+            
+            return ContentService.createTextOutput('Success');
+        } catch (error) {
+            return ContentService.createTextOutput('Error: ' + error.toString());
+        }
+    }
+    
+    function sendConfirmationEmail(email, name) {
+        const subject = 'EduChamp Registration Confirmed! 🎉';
+        const body = `
+            Dear ${name},
+            
+            Thank you for registering for EduChamp!
+            
+            📋 Test Details:
+            • Date: August 14, 2025
+            • Duration: 60 minutes
+            • Questions: 30 (Science & Mathematics)
+            • Eligibility: Class 9 and above
+            • Results: August 20, 2025
+            
+            🏆 Prizes:
+            • 1st Place: ₹5,000
+            • 2nd Place: ₹3,000
+            • 3rd Place: ₹1,000
+            
+            📚 Preparation Tips:
+            • Focus on Class 9-10 NCERT Science & Mathematics
+            • Practice time management (2 minutes per question)
+            • Review the preparation guide on our website
+            
+            🔗 Test link will be sent on August 14, 2025.
+            
+            Good luck with your preparation!
+            
+            Best regards,
+            Team EduChamp
+        `;
+        
+        GmailApp.sendEmail(email, subject, body);
+    }
+    
+    3. GOOGLE DRIVE SETUP:
+       - Create a folder in Google Drive for payment screenshots
+       - Get the folder ID from the URL and replace 'YOUR_DRIVE_FOLDER_ID'
+       - This folder will store all payment proof images
+    
+    4. SPREADSHEET COLUMNS UPDATE:
+       - Registrations: Timestamp, Name, Email, Phone, ClassYear, TransactionID, PaymentProofURL
+       - Click Deploy > New Deployment
+       - Choose "Web app"
+       - Execute as: Me
+       - Who has access: Anyone
+       - Copy the web app URL and replace GOOGLE_APPS_SCRIPT_URL in the JavaScript
+    
+    4. PERMISSIONS:
+       - Grant necessary permissions for Sheets and Gmail access
+    
+    5. TESTING:
+       - Test registration form
+       - Verify data appears in Google Sheets
+       - Test email functionality
+    
+    ADDITIONAL FEATURES TO IMPLEMENT:
+    - reCAPTCHA integration for spam protection
+    - Email notifications for test reminders
+    - Automated result calculation and email distribution
+    - Payment verification integration
+    - Mobile app companion
+    -->
+</body>
+</html>
