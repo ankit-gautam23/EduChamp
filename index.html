@@ -1002,6 +1002,7 @@
             <section class="hero">
                 <h1>EduChamp</h1>
                 <p class="subtitle">Compete. Conquer. Win.</p>
+                <p class="subtitle" style="font-size: 1.2rem; margin-bottom: 1rem; color: #00b894; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">🌐 Test Available in Hindi & English</p>
                 <p class="entry-fee">For students in or after Class 9 • Entry Fee: ₹200</p>
                 <button class="cta-button" onclick="showPage('register')">Register Now</button>
                 <button class="cta-button" onclick="showPage('results')" style="margin-left: 1rem; background: linear-gradient(45deg, #6c5ce7, #a29bfe);">View Results</button>
@@ -1055,6 +1056,7 @@
                 <p><strong>Date:</strong> August 14, 2025</p>
                 <p><strong>Duration:</strong> 60 Minutes</p>
                 <p><strong>Questions:</strong> 30 (Science & Mathematics)</p>
+                <p><strong>Language:</strong> Available in Hindi & English</p>
                 <p><strong>Results:</strong> August 20, 2025</p>
             </div>
 
@@ -1191,10 +1193,9 @@
                             <div class="payment-method" style="max-width: 400px; margin: 0 auto;">
                                 <h4>📱 UPI Payment</h4>
                                 <div class="qr-placeholder">
-                                    📱<br>
-                                    <small style="font-size: 0.4em;">QR Code<br>Place Here</small>
+                                    <img src="qr.jpg" alt="UPI QR Code" style="width: 100%; max-width: 200px; height: auto; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
                                 </div>
-                                <p><strong>UPI ID:</strong> educhamp@paytm</p>
+                                <p><strong>UPI ID:</strong> Q069527667@ybl</p>
                                 <p><strong>Amount:</strong> ₹200</p>
                                 <p style="font-size: 0.9rem; opacity: 0.8;">Scan QR or use UPI ID to pay</p>
                             </div>
@@ -1226,6 +1227,7 @@
                 <div id="registrationSuccess" class="hidden" style="text-align: center; color: white;">
                     <h3 style="color: #ffffff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);">Registration Successful! 🎉</h3>
                     <p>Thank you for registering for EduChamp!</p>
+                    <p>You will receive a confirmation email from <strong>from.codefounders@gmail.com</strong> shortly.</p>
                     <p>Test link will be emailed to you on <strong>August 14, 2025</strong>.</p>
                     <p>Stay tuned and prepare well!</p>
                 </div>
@@ -1644,20 +1646,20 @@
             submitBtn.disabled = true;
             
             setTimeout(() => {
-                // Hide form and show success message
-                document.getElementById('registrationForm').style.display = 'none';
-                document.getElementById('registrationSuccess').classList.remove('hidden');
-                
                 // Store registration data (in real app, this would go to Google Sheets)
                 const registrationData = {
-                    ...data,
+                    name: data.fullName, // Map fullName to name
+                    email: data.email,
+                    phone: data.phone,
+                    classYear: data.classYear,
+                    transactionId: data.transactionId,
                     paymentProofName: paymentProof.name,
                     paymentProofSize: paymentProof.size
                 };
                 console.log('Registration Data:', registrationData);
                 
-                // TODO: Send data to Google Sheets via Apps Script
-                // sendToGoogleSheets(registrationData, paymentProof);
+                // Send data to Google Sheets via Apps Script
+                sendToGoogleSheets(registrationData, paymentProof);
             }, 2000);
         });
         
@@ -1851,29 +1853,56 @@
         }
         
         // Google Sheets Integration Functions
-        // TODO: Replace with actual Google Apps Script Web App URL
-        const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+        // Google Apps Script Web App URL
+        const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5BYdo17Siue3gAGybOM36JYkGPkXVx-Yw1uYL7pwZlAfSfm-PXTUVezE95P7Kc6gWKw/exec'; // Registration script URL
         
         function sendToGoogleSheets(data, paymentProof) {
-            // Create FormData to handle file upload
-            const formData = new FormData();
-            formData.append('action', 'registration');
-            formData.append('data', JSON.stringify(data));
-            if (paymentProof) {
-                formData.append('paymentProof', paymentProof);
+            console.log('Sending data to Google Sheets:', data);
+            
+            // Use a different approach - create a hidden form and submit it
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = GOOGLE_APPS_SCRIPT_URL;
+            form.target = 'hidden-iframe';
+            
+            // Add action
+            const actionInput = document.createElement('input');
+            actionInput.type = 'hidden';
+            actionInput.name = 'action';
+            actionInput.value = 'registration';
+            form.appendChild(actionInput);
+            
+            // Add data
+            const dataInput = document.createElement('input');
+            dataInput.type = 'hidden';
+            dataInput.name = 'data';
+            dataInput.value = JSON.stringify(data);
+            form.appendChild(dataInput);
+            
+            // Create hidden iframe to receive response
+            let iframe = document.getElementById('hidden-iframe');
+            if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.id = 'hidden-iframe';
+                iframe.name = 'hidden-iframe';
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
             }
             
-            fetch(GOOGLE_APPS_SCRIPT_URL, {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.text())
-            .then(result => {
-                console.log('Registration data sent to Google Sheets:', result);
-            })
-            .catch(error => {
-                console.error('Error sending registration data:', error);
-            });
+            // Add form to page and submit
+            document.body.appendChild(form);
+            form.submit();
+            
+            // Remove form after submission
+            setTimeout(() => {
+                document.body.removeChild(form);
+            }, 1000);
+            
+                        // For now, show success message (we'll improve this later)
+            setTimeout(() => {
+                document.getElementById('registrationForm').style.display = 'none';
+                document.getElementById('registrationSuccess').classList.remove('hidden');
+            }, 2000);
         }
         
         function sendTestToGoogleSheets(data) {
@@ -1896,11 +1925,54 @@
             });
         }
         
+        // Test Google Apps Script connection
+        function testGoogleAppsScript() {
+            console.log('Testing Google Apps Script connection...');
+            
+            // Use form submission approach
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = GOOGLE_APPS_SCRIPT_URL;
+            form.target = 'test-iframe';
+            
+            // Add action
+            const actionInput = document.createElement('input');
+            actionInput.type = 'hidden';
+            actionInput.name = 'action';
+            actionInput.value = 'test';
+            form.appendChild(actionInput);
+            
+            // Create hidden iframe to receive response
+            let iframe = document.getElementById('test-iframe');
+            if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.id = 'test-iframe';
+                iframe.name = 'test-iframe';
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+            }
+            
+            // Add form to page and submit
+            document.body.appendChild(form);
+            form.submit();
+            
+            // Remove form after submission
+            setTimeout(() => {
+                document.body.removeChild(form);
+                console.log('✅ Test form submitted to Google Apps Script');
+            }, 1000);
+        }
+        
         // Initialize the website
         document.addEventListener('DOMContentLoaded', function() {
             startCountdown();
             checkResultsDate();
             createAnimations();
+            
+            // Test Google Apps Script connection on page load
+            setTimeout(() => {
+                testGoogleAppsScript();
+            }, 2000);
             
             // Check if test should be available
             const now = new Date();
@@ -2141,5 +2213,10 @@
     - Payment verification integration
     - Mobile app companion
     -->
+    
+    <footer style="text-align: center; padding: 30px 20px; background: rgba(0, 0, 0, 0.1); backdrop-filter: blur(5px); color: #ffffff; font-size: 0.9rem; margin-top: 50px;">
+        <p style="margin: 5px 0; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);">&copy; 2025 EduChamp. All rights reserved.</p>
+        <p style="margin: 5px 0; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);">Contact: <a href="mailto:from.codefounders@gmail.com" style="color: #ffffff;">from.codefounders@gmail.com</a></p>
+    </footer>
 </body>
 </html>
