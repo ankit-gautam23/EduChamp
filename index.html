@@ -1188,35 +1188,43 @@
                         <h3>💳 Payment Instructions</h3>
                         <p style="margin-bottom: 1.5rem; text-align: center; font-weight: bold;">Choose your preferred payment method and upload payment proof</p>
                         
-                        <div class="payment-methods">
+                        <div class="payment-methods" style="margin-bottom: 2rem;">
                             <!-- UPI Payment -->
-                            <div class="payment-method" style="max-width: 400px; margin: 0 auto;">
-                                <h4>📱 UPI Payment</h4>
-                                <div class="qr-placeholder">
-                                    <img src="qr.jpg" alt="UPI QR Code" style="width: 100%; max-width: 200px; height: auto; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
+                            <div class="payment-method" style="max-width: 400px; margin: 0 auto; background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 1.5rem; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                                <h4 style="text-align: center; margin-bottom: 1rem; color: #ffffff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">📱 UPI Payment</h4>
+                                <div style="text-align: center; margin-bottom: 1rem;">
+                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #ffffff;">UPI ID:</strong> 
+                                        <a href="upi://pay?pa=Q069527667@ybl&pn=EduChamp&am=200&cu=INR&tn=EduChamp Registration" 
+                                           class="upi-link" 
+                                           onclick="openUPIApp(event, 'Q069527667@ybl')"
+                                           style="color: #ffffff; text-decoration: none; font-weight: bold; cursor: pointer; font-size: 1.1rem; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">
+                                            Q069527667@ybl
+                                        </a>
+                                    </p>
+                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #ffffff;">Amount:</strong> <span style="color: #ffffff; font-size: 1.1rem;">₹200</span></p>
+                                    <p style="font-size: 0.9rem; opacity: 0.8; color: #ffffff; margin-bottom: 1rem;">Click UPI ID to open payment app</p>
                                 </div>
-                                <p><strong>UPI ID:</strong> Q069527667@ybl</p>
-                                <p><strong>Amount:</strong> ₹200</p>
-                                <p style="font-size: 0.9rem; opacity: 0.8;">Scan QR or use UPI ID to pay</p>
+                                
+                                <div class="payment-apps" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                                    <button class="payment-btn" onclick="openUPIApp(null, 'Q069527667@ybl', 'phonepe')" style="background: #5f259f; color: white; border: none; padding: 10px 20px; border-radius: 25px; font-size: 0.9rem; cursor: pointer; box-shadow: 0 4px 15px rgba(95, 37, 159, 0.3); transition: all 0.3s ease;">
+                                        📱 PhonePe
+                                    </button>
+                                    <button class="payment-btn" onclick="openUPIApp(null, 'Q069527667@ybl', 'googlepay')" style="background: #01875f; color: white; border: none; padding: 10px 20px; border-radius: 25px; font-size: 0.9rem; cursor: pointer; box-shadow: 0 4px 15px rgba(1, 135, 95, 0.3); transition: all 0.3s ease;">
+                                        📱 Google Pay
+                                    </button>
+                                    <button class="payment-btn" onclick="openUPIApp(null, 'Q069527667@ybl', 'paytm')" style="background: #002e6e; color: white; border: none; padding: 10px 20px; border-radius: 25px; font-size: 0.9rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 46, 110, 0.3); transition: all 0.3s ease;">
+                                        📱 Paytm
+                                    </button>
+                                </div>
                             </div>
                         </div>
                         
-                        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 1.5rem; margin-top: 1.5rem; text-align: center;">
-                            <p style="color: #ffffff; font-weight: bold; margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">📸 Upload Payment Screenshot</p>
-                            <div class="file-upload">
-                                <input type="file" id="paymentProof" name="paymentProof" accept="image/*" required>
-                                <button type="button" class="file-upload-btn">Choose Screenshot</button>
-                            </div>
-                            <div id="uploadedFileName" class="uploaded-file" style="display: none;"></div>
-                            <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 1rem;">
-                                📝 Upload screenshot of successful payment (JPG, PNG, PDF accepted)
-                            </p>
                         </div>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="transactionId">Payment Transaction ID *</label>
-                        <input type="text" id="transactionId" name="transactionId" required placeholder="Enter UPI/Bank transaction ID">
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <label for="referralName" style="color: #ffffff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">Referral Person Name (Optional)</label>
+                        <input type="text" id="referralName" name="referralName" placeholder="Who referred you to this competition?" style="width: 100%; padding: 12px 15px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff; backdrop-filter: blur(10px); border-radius: 8px; font-size: 16px; box-sizing: border-box;">
                     </div>
                     
                     <button type="submit" class="cta-button" style="width: 100%; margin: 1rem 0;">
@@ -1608,7 +1616,7 @@
             const data = Object.fromEntries(formData);
             
             // Basic validation
-            if (!data.fullName || !data.email || !data.phone || !data.classYear || !data.transactionId) {
+            if (!data.fullName || !data.email || !data.phone || !data.classYear) {
                 alert('Please fill all required fields');
                 return;
             }
@@ -1652,29 +1660,16 @@
                     email: data.email,
                     phone: data.phone,
                     classYear: data.classYear,
-                    transactionId: data.transactionId,
-                    paymentProofName: paymentProof.name,
-                    paymentProofSize: paymentProof.size
+                    referralName: data.referralName || ''
                 };
                 console.log('Registration Data:', registrationData);
                 
                 // Send data to Google Sheets via Apps Script
-                sendToGoogleSheets(registrationData, paymentProof);
+                sendToGoogleSheets(registrationData);
             }, 2000);
         });
         
-        // File upload handler
-        document.getElementById('paymentProof').addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            const uploadedFileName = document.getElementById('uploadedFileName');
-            
-            if (file) {
-                uploadedFileName.textContent = `✅ Uploaded: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
-                uploadedFileName.style.display = 'block';
-            } else {
-                uploadedFileName.style.display = 'none';
-            }
-        });
+
         
         // Test Initialization
         function initializeTest() {
@@ -1856,7 +1851,7 @@
         // Google Apps Script Web App URL
         const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5BYdo17Siue3gAGybOM36JYkGPkXVx-Yw1uYL7pwZlAfSfm-PXTUVezE95P7Kc6gWKw/exec'; // Registration script URL
         
-        function sendToGoogleSheets(data, paymentProof) {
+        function sendToGoogleSheets(data) {
             console.log('Sending data to Google Sheets:', data);
             
             // Use a different approach - create a hidden form and submit it
@@ -2079,6 +2074,94 @@
                 }, i * 100);
             }
         }
+        
+        // UPI Deep Linking Function
+        function openUPIApp(event, upiId, appType = null) {
+            if (event) {
+                event.preventDefault();
+            }
+            
+            const amount = 200; // Registration fee
+            const payeeName = 'EduChamp';
+            const transactionNote = 'EduChamp Registration';
+            
+            let upiUrl;
+            
+            if (appType) {
+                // Specific app deep links
+                switch(appType) {
+                    case 'phonepe':
+                        upiUrl = `phonepe://pay?pa=${upiId}&pn=${payeeName}&am=${amount}&cu=INR&tn=${transactionNote}`;
+                        break;
+                    case 'googlepay':
+                        upiUrl = `googleplay://upi/pay?pa=${upiId}&pn=${payeeName}&am=${amount}&cu=INR&tn=${transactionNote}`;
+                        break;
+                    case 'paytm':
+                        upiUrl = `paytmmp://pay?pa=${upiId}&pn=${payeeName}&am=${amount}&cu=INR&tn=${transactionNote}`;
+                        break;
+                    default:
+                        upiUrl = `upi://pay?pa=${upiId}&pn=${payeeName}&am=${amount}&cu=INR&tn=${transactionNote}`;
+                }
+            } else {
+                // Generic UPI deep link
+                upiUrl = `upi://pay?pa=${upiId}&pn=${payeeName}&am=${amount}&cu=INR&tn=${transactionNote}`;
+            }
+            
+            // Try to open the UPI app
+            try {
+                window.location.href = upiUrl;
+                
+                // Fallback: If UPI app doesn't open, show instructions
+                setTimeout(() => {
+                    if (document.hidden || document.webkitHidden) {
+                        return; // App opened successfully
+                    }
+                    
+                    // Show fallback message
+                    showUPIFallback(upiId, amount);
+                }, 2000);
+                
+            } catch (error) {
+                showUPIFallback(upiId, amount);
+            }
+        }
+        
+        // Show fallback instructions if UPI app doesn't open
+        function showUPIFallback(upiId, amount) {
+            const fallbackMessage = `
+                📱 UPI Payment Instructions:
+                
+                If the payment app didn't open automatically:
+                
+                1. Open your preferred UPI app (PhonePe, Google Pay, Paytm, etc.)
+                2. Enter UPI ID: ${upiId}
+                3. Enter Amount: ₹${amount}
+                4. Add Note: "EduChamp Registration"
+                5. Complete the payment
+                
+                Or scan the QR code above for instant payment.
+            `;
+            
+            alert(fallbackMessage);
+        }
+        
+        // Add hover effects for UPI link
+        document.addEventListener('DOMContentLoaded', function() {
+            const upiLink = document.querySelector('.upi-link');
+            if (upiLink) {
+                upiLink.addEventListener('mouseenter', function() {
+                    this.style.textDecoration = 'underline';
+                    this.style.color = '#00cec9';
+                    this.style.textShadow = '0 2px 8px rgba(0, 206, 201, 0.5)';
+                });
+                
+                upiLink.addEventListener('mouseleave', function() {
+                    this.style.textDecoration = 'none';
+                    this.style.color = '#ffffff';
+                    this.style.textShadow = '0 2px 4px rgba(0, 0, 0, 0.3)';
+                });
+            }
+        });
     </script>
     
     <!--
